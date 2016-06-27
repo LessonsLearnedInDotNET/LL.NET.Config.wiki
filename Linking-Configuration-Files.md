@@ -14,3 +14,18 @@ You can link a configuration file to another project by completing the following
  7. Select `Add as Link`
 
 You will notice that you can now see the common configuration file in the `Solution Explorer` under the project. If you open the the file, it is actually opening the common configuration file. You can only open the configuration file from one location at a time. If you try to select a common configuration file from another project where it is linked, you'll notice that your `Solution Explorer` will jump back to the location where it was already open from. Edits to the common configuration file can be made from anywhere.
+
+**How do I map the linked configuration file to the `app.config` of the current project?**
+
+After you add a linked file, you'll need to tell your `app.config` how to find it. Instead of containing the custom configuration section specification directly, you're going to add the `<configSection>` entry defining the configuration section, and then point it to another source:
+
+	<?xml version="1.0" encoding="utf-8" ?>
+	<configuration>
+
+	  <configSections>
+		  <section name="Offense" type="SystemConfiguration.TeamConfiguration.OffensiveRosterConfiguration.Offense, SystemConfiguration" />
+	  </configSections>
+		
+	  <Offense configSource="offense.config" />
+	  
+	</configuration>
